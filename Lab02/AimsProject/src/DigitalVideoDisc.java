@@ -44,4 +44,9 @@ public class DigitalVideoDisc {
         this.length = length;
         this.cost = cost;
     }
+
+    //section 15 setter
+    public void setTitle(String title) {
+        this.title = title;
+    }
 }
