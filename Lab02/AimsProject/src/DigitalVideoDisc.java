@@ -4,6 +4,8 @@ public class DigitalVideoDisc {
     private String director;
     private int length;
     private float cost;
+    public static int nbDigitalVideoDiscs = 0;
+    private int id;
 
     //Getters
     public String getTitle() {
@@ -25,17 +27,20 @@ public class DigitalVideoDisc {
     //Constructors
     public DigitalVideoDisc(String title) {
         this.title = title;
+        assignId();
     }
     public DigitalVideoDisc(String title, String category, float cost) {
         this.title = title;
         this.category = category;
         this.cost = cost;
+        assignId();
     }
     public DigitalVideoDisc(String title, String category, String director, float cost) {
         this.title = title;
         this.category = category;
         this.director = director;
         this.cost = cost;
+        assignId();
     }
     public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
         this.title = title;
@@ -43,10 +48,21 @@ public class DigitalVideoDisc {
         this.director = director;
         this.length = length;
         this.cost = cost;
+        assignId();
     }
 
     //section 15 setter
-    public void setTitle(String title) {
+    /*public void setTitle(String title) {
         this.title = title;
+    }*/
+
+    //helper
+    private void assignId() {
+        nbDigitalVideoDiscs++;
+        this.id = nbDigitalVideoDiscs;
+    }
+
+    public int getId() {
+        return id;
     }
 }
