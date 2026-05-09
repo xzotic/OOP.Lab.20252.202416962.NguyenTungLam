@@ -1,4 +1,4 @@
-package hust.soict.hedspi.aims.test.cart;
+package hust.soict.hedspi.test.cart;
 
 import hust.soict.hedspi.aims.cart.Cart;
 import hust.soict.hedspi.aims.disc.DigitalVideoDisc;
