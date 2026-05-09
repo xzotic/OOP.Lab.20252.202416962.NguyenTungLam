@@ -1,3 +1,4 @@
+package hust.soict.hedspi.aims.disc;
 public class DigitalVideoDisc {
     private String title;
     private String category;
@@ -64,5 +65,14 @@ public class DigitalVideoDisc {
 
     public int getId() {
         return id;
+    }
+
+    @Override
+    public String toString() {
+        return "DVD - " + title + " - " + category + " - " + director + " - " + length + ": " + cost + " $";
+    }
+
+    public boolean isMatch(String title) {
+        return this.title.equals(title);
     }
 }
