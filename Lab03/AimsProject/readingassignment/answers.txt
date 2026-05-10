@@ -1,32 +1,20 @@
-Câu 1: Nếu tạo một constructor để khởi tạo DVD theo title và một
-constructor khác theo category thì Java có cho phép không?
+What are the advantages of Polymorphism?
+Polymorphism lets one interface work with many object types. It makes code simpler, more flexible, and easier to extend because methods can operate on a base type while the correct subclass behavior runs at runtime.
 
-Trả lời: Không. Java không cho phép vì cả hai constructor đều có cùng
-kiểu tham số (String), dẫn đến cùng chữ ký phương thức. Overloading yêu
-cầu khác nhau về số lượng hoặc kiểu tham số, nên trường hợp này sẽ gây
-lỗi biên dịch.
+How is Inheritance useful to achieve Polymorphism in Java?
+Inheritance provides a common base type for related classes. A subclass can be treated as its parent type, so inherited methods can be overridden and polymorphic method calls choose the subclass version.
 
+What are the differences between Polymorphism and Inheritance in Java?
+Inheritance defines an "is-a" relationship and shares common behavior. Polymorphism is the runtime ability to use different subclass implementations through a common parent reference.
 
-Câu 2: Java là ngôn ngữ truyền tham trị (pass by value) hay truyền tham
-chiếu (pass by reference)?
+If using Comparable instead of Comparator, what class should implement Comparable?
+The Media class should implement Comparable so all media items have a default ordering.
 
-Trả lời: Java luôn là ngôn ngữ truyền tham trị (pass by value). Khi
-truyền object, giá trị được truyền là bản sao của tham chiếu
-(reference), chứ không phải chính object.
+How should compareTo() be implemented to reflect the ordering we want?
+Implement compareTo() in Media to compare titles first, then cost if titles are equal.
 
+Can we have two ordering rules of the item if we use Comparable?
+No. Comparable provides one natural ordering. To support a second ordering, you need Comparator.
 
-Câu 3: Sau khi gọi swap(jungleDVD, cinderellaDVD), tại sao title của hai
-object không thay đổi?
-
-Trả lời: Vì Java truyền bản sao của tham chiếu vào phương thức. Hàm swap
-chỉ hoán đổi các bản sao này, không ảnh hưởng đến các tham chiếu ban đầu
-bên ngoài phương thức. Do đó, hai object gốc không bị thay đổi.
-
-
-Câu 4: Sau khi gọi changeTitle(jungleDVD, cinderellaDVD.getTitle()), tại
-sao title của JungleDVD bị thay đổi?
-
-Trả lời: Vì cả tham chiếu gốc và tham chiếu truyền vào đều trỏ đến cùng
-một object trong bộ nhớ. Khi phương thức thay đổi thuộc tính (title) của
-object, thì object đó thực sự bị thay đổi, nên kết quả được phản ánh ra
-bên ngoài phương thức.
+Suppose DVDs have a different ordering rule from other media types: title, then decreasing length, then cost. How would you modify your code?
+Keep Media's natural ordering for general items and give DVD a separate Comparator or override compareTo() only in DigitalVideoDisc while using Comparators for mixed-type sorting.
