@@ -1,0 +1,20 @@
+What are the advantages of Polymorphism?
+Polymorphism lets one interface work with many object types. It makes code simpler, more flexible, and easier to extend because methods can operate on a base type while the correct subclass behavior runs at runtime.
+
+How is Inheritance useful to achieve Polymorphism in Java?
+Inheritance provides a common base type for related classes. A subclass can be treated as its parent type, so inherited methods can be overridden and polymorphic method calls choose the subclass version.
+
+What are the differences between Polymorphism and Inheritance in Java?
+Inheritance defines an "is-a" relationship and shares common behavior. Polymorphism is the runtime ability to use different subclass implementations through a common parent reference.
+
+If using Comparable instead of Comparator, what class should implement Comparable?
+The Media class should implement Comparable so all media items have a default ordering.
+
+How should compareTo() be implemented to reflect the ordering we want?
+Implement compareTo() in Media to compare titles first, then cost if titles are equal.
+
+Can we have two ordering rules of the item if we use Comparable?
+No. Comparable provides one natural ordering. To support a second ordering, you need Comparator.
+
+Suppose DVDs have a different ordering rule from other media types: title, then decreasing length, then cost. How would you modify your code?
+Keep Media's natural ordering for general items and give DVD a separate Comparator or override compareTo() only in DigitalVideoDisc while using Comparators for mixed-type sorting.
