@@ -1,53 +1,61 @@
 package hust.soict.hedspi.aims.cart;
 
-import hust.soict.hedspi.aims.disc.DigitalVideoDisc;
+import hust.soict.hedspi.aims.media.Media;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;
-    private DigitalVideoDisc itemsOrdered[] = new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
-    private int qtyOrdered = 0;
+    private List<Media> itemsOrdered = new ArrayList<>();
 
-    public void addDigitalVideoDisc(DigitalVideoDisc disc) {
-        if (qtyOrdered < MAX_NUMBERS_ORDERED) {
-            itemsOrdered[qtyOrdered] = disc;
-            qtyOrdered++;
-            System.out.println("The disc " + disc.getTitle() + " has been added");
+    public void addMedia(Media media) {
+        if (media == null) {
+            System.out.println("Cannot add null media");
+            return;
+        }
+        if (itemsOrdered.size() < MAX_NUMBERS_ORDERED) {
+            itemsOrdered.add(media);
+            System.out.println("The media " + media.getTitle() + " has been added");
         } else {
             System.out.println("The cart is almost full");
         }
     }
 
-    //overload 1
-    public void AddDigitalVideoDisc(DigitalVideoDisc[] dvdList) {
-        for (DigitalVideoDisc disc : dvdList) {
-            addDigitalVideoDisc(disc);
-        }
-    }
-    //overload 2
-    public void AddDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2) {
-        addDigitalVideoDisc(dvd1);
-        addDigitalVideoDisc(dvd2);
+    public void addDigitalVideoDisc(Media disc) {
+        addMedia(disc);
     }
 
-    public void removeDigitalVideoDisc(DigitalVideoDisc disc) {
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i] == disc) {
-                for (int j = i; j < qtyOrdered - 1; j++) {
-                    itemsOrdered[j] = itemsOrdered[j + 1];
-                }
-                itemsOrdered[qtyOrdered - 1] = null;
-                qtyOrdered--;
-                System.out.println("The disc " + disc.getTitle() + " has been removed");
-                return;
-            }
+    public void addMedia(Media[] mediaList) {
+        for (Media media : mediaList) {
+            addMedia(media);
         }
-        System.out.println("The disc " + disc.getTitle() + " is not found");
+    }
+
+    public void addMedia(Media media1, Media media2) {
+        addMedia(media1);
+        addMedia(media2);
+    }
+
+    public void removeDigitalVideoDisc(Media disc) {
+        removeMedia(disc);
+    }
+
+    public void removeMedia(Media media) {
+        if (media == null) {
+            System.out.println("Cannot remove null media");
+            return;
+        }
+        if (itemsOrdered.remove(media)) {
+            System.out.println("The media " + media.getTitle() + " has been removed");
+        } else {
+            System.out.println("The media " + media.getTitle() + " is not found");
+        }
     }
 
     public float totalCost() {
         float total = 0;
-        for (int i = 0; i < qtyOrdered; i++) {
-            total += itemsOrdered[i].getCost();
+        for (Media media : itemsOrdered) {
+            total += media.getCost();
         }
         return total;
     }
@@ -55,17 +63,17 @@ public class Cart {
     public void print() {
         System.out.println("*************************CART*************************");
         System.out.println("Ordered Items:");
-        for (int i = 0; i < qtyOrdered; i++) {
-            System.out.println((i + 1) + ". " + itemsOrdered[i].toString());
+        for (int i = 0; i < itemsOrdered.size(); i++) {
+            System.out.println((i + 1) + ". " + itemsOrdered.get(i).toString());
         }
         System.out.println("Total cost: " + totalCost());
         System.out.println("****************************************************");
     }
 
-    public DigitalVideoDisc searchById(int id) {
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i].getId() == id) {
-                return itemsOrdered[i];
+    public Media searchById(int id) {
+        for (Media media : itemsOrdered) {
+            if (media.getId() == id) {
+                return media;
             }
         }
         return null;
@@ -74,9 +82,9 @@ public class Cart {
     public void searchByTitle(String title) {
         System.out.println("Search results for title: \"" + title + "\"");
         boolean found = false;
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i].isMatch(title)) {
-                System.out.println(itemsOrdered[i].toString());
+        for (Media media : itemsOrdered) {
+            if (media.getTitle() != null && media.getTitle().equals(title)) {
+                System.out.println(media.toString());
                 found = true;
             }
         }

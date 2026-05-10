@@ -1,7 +1,8 @@
 package hust.soict.hedspi.test.cart;
 
 import hust.soict.hedspi.aims.cart.Cart;
-import hust.soict.hedspi.aims.disc.DigitalVideoDisc;
+import hust.soict.hedspi.aims.media.DigitalVideoDisc;
+import hust.soict.hedspi.aims.media.Media;
 
 public class CartTest {
     public static void main(String[] args) {
@@ -27,9 +28,9 @@ public class CartTest {
 
         // Test searchById method
         System.out.println("\n--- Test searchById() method ---");
-        DigitalVideoDisc foundDvd = cart.searchById(1);
-        if (foundDvd != null) {
-            System.out.println("Found DVD with ID 1: " + foundDvd.toString());
+        Media foundMedia = cart.searchById(1);
+        if (foundMedia != null && foundMedia instanceof DigitalVideoDisc) {
+            System.out.println("Found DVD with ID 1: " + foundMedia.toString());
         } else {
             System.out.println("DVD with ID 1 not found");
         }
