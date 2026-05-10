@@ -24,4 +24,21 @@ public class Book extends Media {
             authors.remove(authorName);
         }
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Book - ").append(getTitle()).append(" - ")
+          .append(getCategory()).append(" - Authors: ");
+        if (authors.isEmpty()) {
+            sb.append("No authors");
+        } else {
+            for (int i = 0; i < authors.size(); i++) {
+                if (i > 0) sb.append(", ");
+                sb.append(authors.get(i));
+            }
+        }
+        sb.append(" - ").append(getTitle().length()).append(" tokens - ").append(getCost()).append(" $");
+        return sb.toString();
+    }
 }

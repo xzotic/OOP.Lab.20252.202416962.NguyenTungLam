@@ -62,4 +62,10 @@ public class CompactDisc extends Disc implements Playable {
             System.out.println("Cannot play CD: " + getTitle() + " because length is non-positive");
         }
     }
+
+    @Override
+    public String toString() {
+        return "CD - " + getTitle() + " - " + getCategory() + " - " + getArtist() + " - "
+                + getLength() + ": " + getCost() + " $";
+    }
 }

@@ -2,6 +2,7 @@ package hust.soict.hedspi.aims.cart;
 
 import hust.soict.hedspi.aims.media.Media;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Cart {
@@ -68,6 +69,14 @@ public class Cart {
         }
         System.out.println("Total cost: " + totalCost());
         System.out.println("****************************************************");
+    }
+
+    public void sortByTitleAndCost() {
+        Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
+    }
+
+    public void sortByCostAndTitle() {
+        Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
     }
 
     public Media searchById(int id) {
