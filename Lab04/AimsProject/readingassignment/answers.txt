@@ -1,20 +1,43 @@
-What are the advantages of Polymorphism?
-Polymorphism lets one interface work with many object types. It makes code simpler, more flexible, and easier to extend because methods can operate on a base type while the correct subclass behavior runs at runtime.
+1.3 Compare Swing and AWT elements
 
-How is Inheritance useful to achieve Polymorphism in Java?
-Inheritance provides a common base type for related classes. A subclass can be treated as its parent type, so inherited methods can be overridden and polymorphic method calls choose the subclass version.
+--- Top-level containers ---
+AWT:  Frame, Dialog, Window
+Swing: JFrame, JDialog, JWindow, JApplet
+Swing top-level containers are heavyweight wrappers around their AWT equivalents.
+Every Swing application uses a JFrame as its main window instead of Frame.
 
-What are the differences between Polymorphism and Inheritance in Java?
-Inheritance defines an "is-a" relationship and shares common behavior. Polymorphism is the runtime ability to use different subclass implementations through a common parent reference.
+--- Component class names ---
+AWT component  -> Swing equivalent
+Button         -> JButton
+Label          -> JLabel
+TextField      -> JTextField
+TextArea       -> JTextArea
+Checkbox       -> JCheckBox
+List           -> JList
+Panel          -> JPanel
+ScrollBar      -> JScrollBar
+Menu / MenuItem -> JMenu / JMenuItem
+Swing components are prefixed with "J" and extend JComponent rather than Component.
+Unlike AWT components, Swing components are lightweight (drawn entirely in Java,
+not by the native OS), which gives them a consistent appearance across platforms.
 
-If using Comparable instead of Comparator, what class should implement Comparable?
-The Media class should implement Comparable so all media items have a default ordering.
+--- Event handling ---
+Both AWT and Swing use the same Java event-handling model (java.awt.event package):
+listeners are registered on components and callbacks are fired on user interaction.
+Examples: ActionListener for button clicks, MouseListener for mouse events.
 
-How should compareTo() be implemented to reflect the ordering we want?
-Implement compareTo() in Media to compare titles first, then cost if titles are equal.
+The key difference is thread safety:
+- In AWT, UI updates could be made from any thread.
+- In Swing, all UI creation and updates must be done on the Event Dispatch Thread (EDT).
+  This is done by wrapping code in SwingUtilities.invokeLater(() -> { ... }).
+  Failing to do so can cause rendering glitches or race conditions.
 
-Can we have two ordering rules of the item if we use Comparable?
-No. Comparable provides one natural ordering. To support a second ordering, you need Comparator.
-
-Suppose DVDs have a different ordering rule from other media types: title, then decreasing length, then cost. How would you modify your code?
-Keep Media's natural ordering for general items and give DVD a separate Comparator or override compareTo() only in DigitalVideoDisc while using Comparators for mixed-type sorting.
+--- Appearance ---
+AWT components are rendered by the native OS, so they look like native Windows/macOS/Linux
+widgets but can appear different on each platform.
+Swing components are painted entirely by Java using pluggable Look and Feel (L&F).
+The default is the cross-platform "Metal" L&F, but it can be set to mimic the native
+OS appearance (e.g., WindowsLookAndFeel, NimbusLookAndFeel) via UIManager.
+As a result, Swing applications look more consistent across platforms but may not
+match the native OS style by default, while AWT applications look native but
+can behave inconsistently across operating systems.
