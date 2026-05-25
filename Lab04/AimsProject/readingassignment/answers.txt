@@ -1,0 +1,43 @@
+1.3 Compare Swing and AWT elements
+
+--- Top-level containers ---
+AWT:  Frame, Dialog, Window
+Swing: JFrame, JDialog, JWindow, JApplet
+Swing top-level containers are heavyweight wrappers around their AWT equivalents.
+Every Swing application uses a JFrame as its main window instead of Frame.
+
+--- Component class names ---
+AWT component  -> Swing equivalent
+Button         -> JButton
+Label          -> JLabel
+TextField      -> JTextField
+TextArea       -> JTextArea
+Checkbox       -> JCheckBox
+List           -> JList
+Panel          -> JPanel
+ScrollBar      -> JScrollBar
+Menu / MenuItem -> JMenu / JMenuItem
+Swing components are prefixed with "J" and extend JComponent rather than Component.
+Unlike AWT components, Swing components are lightweight (drawn entirely in Java,
+not by the native OS), which gives them a consistent appearance across platforms.
+
+--- Event handling ---
+Both AWT and Swing use the same Java event-handling model (java.awt.event package):
+listeners are registered on components and callbacks are fired on user interaction.
+Examples: ActionListener for button clicks, MouseListener for mouse events.
+
+The key difference is thread safety:
+- In AWT, UI updates could be made from any thread.
+- In Swing, all UI creation and updates must be done on the Event Dispatch Thread (EDT).
+  This is done by wrapping code in SwingUtilities.invokeLater(() -> { ... }).
+  Failing to do so can cause rendering glitches or race conditions.
+
+--- Appearance ---
+AWT components are rendered by the native OS, so they look like native Windows/macOS/Linux
+widgets but can appear different on each platform.
+Swing components are painted entirely by Java using pluggable Look and Feel (L&F).
+The default is the cross-platform "Metal" L&F, but it can be set to mimic the native
+OS appearance (e.g., WindowsLookAndFeel, NimbusLookAndFeel) via UIManager.
+As a result, Swing applications look more consistent across platforms but may not
+match the native OS style by default, while AWT applications look native but
+can behave inconsistently across operating systems.
