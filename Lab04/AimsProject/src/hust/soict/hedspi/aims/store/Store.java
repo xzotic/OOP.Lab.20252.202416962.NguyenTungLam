@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Store {
     public static final int MAX_NUMBERS_STORED = 100;
-    private List<Media> itemsInStore = new ArrayList<>();
+    private ArrayList<Media> itemsInStore = new ArrayList<>();
 
     public void addMedia(Media media) {
         if (media == null) {
@@ -39,6 +39,10 @@ public class Store {
 
     public void removeDVD(Media media) {
         removeMedia(media);
+    }
+
+    public ArrayList<Media> getItemsInStore() {
+        return itemsInStore;
     }
 
     public void printStore() {
