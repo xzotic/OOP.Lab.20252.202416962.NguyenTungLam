@@ -1,4 +1,4 @@
-package hust.soict.hedspi.aims.test.polymorphism;
+package hust.soict.hedspi.test.polymorphism;
 
 import hust.soict.hedspi.aims.media.Book;
 import hust.soict.hedspi.aims.media.CompactDisc;

@@ -1,5 +1,4 @@
-import hust.soict.hedspi.aims.cart.Cart;
-import hust.soict.hedspi.aims.disc.DigitalVideoDisc;
+
 
 public class Aims {
     public static void main(String[] args) {
